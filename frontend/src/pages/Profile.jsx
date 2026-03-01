@@ -46,9 +46,20 @@ const Profile = () => {
       </header>
 
       <section className="space-y-4">
-        <h2 data-testid="profile-posts-title" className="font-heading text-2xl text-stone-900">
-          Your posts
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 data-testid="profile-posts-title" className="font-heading text-2xl text-stone-900">
+            Your posts
+          </h2>
+          <Button
+            data-testid="profile-refresh-button"
+            variant="outline"
+            size="sm"
+            onClick={refreshPosts}
+            disabled={loading}
+          >
+            Refresh posts
+          </Button>
+        </div>
         {loading ? (
           <p data-testid="profile-posts-loading" className="text-stone-500">
             Loading your posts...
