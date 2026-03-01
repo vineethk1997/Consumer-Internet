@@ -270,12 +270,16 @@ async def get_book(book_id: str):
 async def create_book(payload: BookCreate, current_user: dict = Depends(get_current_user)):
     if payload.genre not in GENRES:
         raise HTTPException(status_code=400, detail="Invalid genre")
-    ai_payload = await generate_ai_content(payload.title, payload.author)
+    title = payload.title.strip()
+    author = payload.author.strip()
+    if not title or not author:
+        raise HTTPException(status_code=400, detail="Title and author required")
+    ai_payload = await generate_ai_content(title, author)
     book_id = str(uuid.uuid4())
     book_doc = {
         "id": book_id,
-        "title": payload.title.strip(),
-        "author": payload.author.strip(),
+        "title": title,
+        "author": author,
         "genre": payload.genre,
         "ai_summary": ai_payload.get("summary", ""),
         "ai_questions": ai_payload.get("questions", []),
