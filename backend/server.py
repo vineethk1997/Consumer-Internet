@@ -297,6 +297,8 @@ async def create_post(book_id: str, payload: PostCreate, current_user: dict = De
     book = await db.books.find_one({"id": book_id}, {"_id": 0})
     if not book:
         raise HTTPException(status_code=404, detail="Book not found")
+    if not payload.content.strip():
+        raise HTTPException(status_code=400, detail="Post content required")
     post_id = str(uuid.uuid4())
     post_doc = {
         "id": post_id,
@@ -321,6 +323,8 @@ async def update_post(post_id: str, payload: PostUpdate, current_user: dict = De
         raise HTTPException(status_code=404, detail="Post not found")
     if post["user_id"] != current_user["id"]:
         raise HTTPException(status_code=403, detail="Not allowed")
+    if not payload.content.strip():
+        raise HTTPException(status_code=400, detail="Post content required")
     updated = {
         "$set": {
             "content": payload.content.strip(),
