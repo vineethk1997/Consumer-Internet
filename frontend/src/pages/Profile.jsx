@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 
 const Profile = () => {
