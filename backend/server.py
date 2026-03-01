@@ -393,6 +393,8 @@ async def get_feed(genre: Optional[str] = None):
     books = await db.books.find(book_filter, {"_id": 0}).to_list(500)
     book_map = {book["id"]: book for book in books}
     book_ids = list(book_map.keys())
+    if genre and not book_ids:
+        return []
     post_filter = {"book_id": {"$in": book_ids}} if book_ids else {}
     posts = await db.posts.find(post_filter, {"_id": 0}).sort("vote_score", -1).to_list(500)
     enriched = []
