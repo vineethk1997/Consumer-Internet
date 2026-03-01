@@ -145,7 +145,7 @@ const BookPage = () => {
           Discussion questions
         </h2>
         <ul className="space-y-3">
-          {book.ai_questions.map((question, index) => (
+          {(book.ai_questions || []).map((question, index) => (
             <li
               key={question}
               data-testid={`ai-question-${index}`}
