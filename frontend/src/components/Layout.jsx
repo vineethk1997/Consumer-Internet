@@ -70,6 +70,22 @@ const Layout = ({ children }) => {
             </div>
           </div>
         </div>
+        <div className="flex items-center justify-between border-t border-stone-100 px-4 py-3 sm:hidden">
+          <span
+            data-testid="nav-user-name-mobile"
+            className="font-ui text-xs uppercase tracking-wider text-stone-500"
+          >
+            {user?.name}
+          </span>
+          <Button
+            data-testid="nav-logout-button-mobile"
+            variant="outline"
+            size="sm"
+            onClick={logout}
+          >
+            Logout
+          </Button>
+        </div>
       </nav>
       <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
         {children}
