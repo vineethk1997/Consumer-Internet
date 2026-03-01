@@ -88,7 +88,7 @@ const Home = () => {
             <p data-testid="home-hero-caption" className="text-stone-600">
               Start a new book page and let the AI provide the first summary.
             </p>
-            <Button data-testid="home-create-book-button" onClick={() => navigate("/books/new")}> 
+            <Button data-testid="home-create-book-button" onClick={() => navigate("/books/new")}>
               Create a book page
             </Button>
           </div>
@@ -109,7 +109,7 @@ const Home = () => {
             className="flex flex-col gap-3 border border-dashed border-stone-300 bg-white p-8 text-stone-600"
           >
             <p>There are no discussions yet. Be the first to post.</p>
-            <Button data-testid="home-empty-create-button" onClick={() => navigate("/books/new")}> 
+            <Button data-testid="home-empty-create-button" onClick={() => navigate("/books/new")}>
               Add a book
             </Button>
           </div>
