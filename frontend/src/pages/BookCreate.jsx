@@ -49,7 +49,12 @@ const BookCreate = () => {
 
       <form data-testid="create-book-form" className="space-y-6" onSubmit={handleSubmit}>
         <div className="space-y-2">
-          <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Title</label>
+          <label
+            data-testid="create-book-title-label"
+            className="font-ui text-xs uppercase tracking-wider text-stone-500"
+          >
+            Title
+          </label>
           <Input
             data-testid="create-book-title-input"
             name="title"
@@ -60,7 +65,12 @@ const BookCreate = () => {
           />
         </div>
         <div className="space-y-2">
-          <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Author</label>
+          <label
+            data-testid="create-book-author-label"
+            className="font-ui text-xs uppercase tracking-wider text-stone-500"
+          >
+            Author
+          </label>
           <Input
             data-testid="create-book-author-input"
             name="author"
@@ -71,7 +81,12 @@ const BookCreate = () => {
           />
         </div>
         <div className="space-y-2">
-          <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Genre</label>
+          <label
+            data-testid="create-book-genre-label"
+            className="font-ui text-xs uppercase tracking-wider text-stone-500"
+          >
+            Genre
+          </label>
           <select
             data-testid="create-book-genre-select"
             name="genre"
