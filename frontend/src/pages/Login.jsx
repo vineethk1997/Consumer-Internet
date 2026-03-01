@@ -77,7 +77,12 @@ const Login = () => {
           <form data-testid="auth-form" className="space-y-5" onSubmit={handleSubmit}>
             {mode === "register" && (
               <div className="space-y-2">
-                <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Name</label>
+                <label
+                  data-testid="auth-name-label"
+                  className="font-ui text-xs uppercase tracking-wider text-stone-500"
+                >
+                  Name
+                </label>
                 <Input
                   data-testid="auth-name-input"
                   name="name"
@@ -89,7 +94,12 @@ const Login = () => {
               </div>
             )}
             <div className="space-y-2">
-              <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Email</label>
+              <label
+                data-testid="auth-email-label"
+                className="font-ui text-xs uppercase tracking-wider text-stone-500"
+              >
+                Email
+              </label>
               <Input
                 data-testid="auth-email-input"
                 name="email"
@@ -101,7 +111,12 @@ const Login = () => {
               />
             </div>
             <div className="space-y-2">
-              <label className="font-ui text-xs uppercase tracking-wider text-stone-500">Password</label>
+              <label
+                data-testid="auth-password-label"
+                className="font-ui text-xs uppercase tracking-wider text-stone-500"
+              >
+                Password
+              </label>
               <Input
                 data-testid="auth-password-input"
                 name="password"
