@@ -1,0 +1,149 @@
+{
+  "project_name": "BookDiscussionAI",
+  "design_philosophy": {
+    "theme": "Modern Intellectual",
+    "core_concept": "Digital Library",
+    "inspiration": "Medium.com meets Swiss Typography",
+    "emotional_tone": "Calm, Focused, Sophisticated, Literate",
+    "light_mode_only": true
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display, serif",
+      "body": "Lora, serif",
+      "ui": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl font-medium tracking-normal",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground font-ui"
+    },
+    "weights": {
+      "heading": "700",
+      "body": "400",
+      "ui_bold": "600"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FAFAF9", 
+      "foreground": "#1C1917",
+      "card": "#FFFFFF",
+      "card_foreground": "#1C1917",
+      "popover": "#FFFFFF",
+      "popover_foreground": "#1C1917",
+      "primary": "#1C1917",
+      "primary_foreground": "#FAFAF9",
+      "secondary": "#E7E5E4",
+      "secondary_foreground": "#1C1917",
+      "muted": "#F5F5F4",
+      "muted_foreground": "#78716C",
+      "accent": "#F5F5F4",
+      "accent_foreground": "#1C1917",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#FAFAF9",
+      "border": "#E7E5E4",
+      "input": "#E7E5E4",
+      "ring": "#1C1917"
+    },
+    "utility_classes": {
+      "bg_main": "bg-stone-50",
+      "text_main": "text-stone-950",
+      "text_muted": "text-stone-500",
+      "border_subtle": "border-stone-200"
+    }
+  },
+  "layout_strategy": {
+    "container": {
+      "main": "max-w-3xl mx-auto px-4 sm:px-6 lg:px-8",
+      "narrow": "max-w-2xl mx-auto px-4"
+    },
+    "spacing": {
+      "section_gap": "py-12 md:py-20",
+      "element_gap": "gap-6 md:gap-8",
+      "internal_padding": "p-6 md:p-8"
+    },
+    "grid": {
+      "books": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8",
+      "posts": "flex flex-col gap-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-none font-ui font-semibold uppercase tracking-wider text-xs px-6 py-3 transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0",
+      "secondary": "rounded-none font-ui border border-stone-300 bg-transparent hover:bg-stone-100 text-stone-900 uppercase tracking-wider text-xs px-6 py-3",
+      "ghost": "hover:bg-stone-100 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+    },
+    "cards": {
+      "book": "group relative flex flex-col overflow-hidden bg-white border border-stone-200 transition-all hover:border-stone-400 hover:shadow-sm",
+      "post": "bg-transparent border-b border-stone-200 pb-8 last:border-0 hover:bg-stone-100/50 transition-colors p-4 -mx-4 rounded-lg",
+      "ai_summary": "bg-stone-100/50 border-l-4 border-stone-800 p-6 md:p-8 rounded-r-lg my-8 font-serif italic text-stone-700"
+    },
+    "inputs": {
+      "default": "rounded-none border-stone-300 focus:ring-1 focus:ring-stone-800 focus:border-stone-800 bg-white"
+    },
+    "navigation": {
+      "wrapper": "sticky top-0 z-50 w-full border-b border-stone-200 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60",
+      "item": "font-ui text-sm font-medium transition-colors hover:text-stone-900 text-stone-500"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)]",
+      "hover": "shadow-[0_10px_30px_-10px_rgba(0,0,0,0.08)]"
+    },
+    "borders": {
+      "default": "1px solid var(--border)",
+      "active": "1px solid var(--ring)"
+    },
+    "radius": {
+      "default": "0px",
+      "button": "0px",
+      "input": "0px"
+    }
+  },
+  "motion": {
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -10 },
+      "transition": { "duration": 0.4, "ease": "easeOut" }
+    },
+    "hover_lift": "transition-transform duration-300 hover:-translate-y-1"
+  },
+  "image_assets": {
+    "hero_reading": "https://images.unsplash.com/photo-1758968551476-b04c69e56ba3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwzfHxjb3p5JTIwcmVhZGluZyUyMG5vb2slMjBsaWJyYXJ5JTIwYWVzdGhldGljJTIwbWluaW1hbHxlbnwwfHx8fDE3NzIzNDc3NjN8MA&ixlib=rb-4.1.0&q=85",
+    "empty_state_books": "https://images.unsplash.com/photo-1641154689638-cedaeceb2dbf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxtaW5pbWFsJTIwYm9vayUyMHN0YWNrJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MjM0Nzc3Mnww&ixlib=rb-4.1.0&q=85",
+    "placeholder_profile": "https://images.unsplash.com/photo-1727386245656-d6e2d264e6b8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHBlcnNvbiUyMHNpbGhvdWV0dGUlMjBwcm9maWxlJTIwbWluaW1hbHxlbnwwfHx8fDE3NzIzNDc3NzN8MA&ixlib=rb-4.1.0&q=85",
+    "logo_fallback": "https://images.unsplash.com/photo-1542241800-918eb3c793a0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHw0fHxtaW5pbWFsJTIwYWJzdHJhY3QlMjBvcGVuJTIwYm9vayUyMGxpbmUlMjBhcnQlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcyMzQ3NzY0fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "universal_guidelines": [
+    "Use 'Playfair Display' for all H1-H3 headings. Import from Google Fonts.",
+    "Use 'Lora' for body text (book descriptions, posts, comments).",
+    "Use 'Manrope' for UI elements (nav, buttons, metadata, labels).",
+    "Light Theme ONLY. No dark mode toggles. This is a reading app.",
+    "NO gradients. Use solid colors and whitespace.",
+    "Borders should be sharp (0px radius) or very subtle (2px) to mimic paper/books.",
+    "Use ample whitespace (py-20) between major sections.",
+    "Center the reading content (max-w-2xl) but keep navigation full width.",
+    "AI generated content must be clearly styled as 'Editor's Note' or 'AI Summary' with a distinct background color (stone-100).",
+    "Interactive elements must have a data-testid attribute.",
+    "Do NOT use standard Shadcn cards with heavy shadows. Flatten them.",
+    "Use 'Sonner' for notifications."
+  ],
+  "accessibility": {
+    "contrast": "Ensure text-stone-500 is only used for non-essential text. Use text-stone-700 for readable secondary text.",
+    "focus": "Focus rings must be visible and black (ring-stone-950).",
+    "semantic_html": "Use <article> for posts, <main> for content, <nav> for links."
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS FIRST: Add Playfair Display, Lora, and Manrope from Google Fonts to index.html or CSS.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js with the provided color palette (Stone based) and font families.",
+    "3. OVERRIDE SHADCN: Modify ui/button.jsx, ui/card.jsx, ui/input.jsx to match the 'radius: 0px' and border styles defined in 'components' section.",
+    "4. BUILD LAYOUT: Create a layout wrapper that enforces the max-w-3xl center for content.",
+    "5. MOCK AI IF NEEDED: If the backend isn't ready, mock the AI response with a static summary to test the UI styling."
+  ]
+}
