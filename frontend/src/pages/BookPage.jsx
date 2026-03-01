@@ -42,7 +42,10 @@ const BookPage = () => {
     }
     try {
       const { data } = await api.post(`/books/${id}/posts`, { content: newPost });
-      setPosts((prev) => [data, ...prev]);
+      setPosts((prev) => {
+        const updated = [data, ...prev];
+        return updated.sort((a, b) => b.vote_score - a.vote_score);
+      });
       setNewPost("");
       toast.success("Post published.");
     } catch (error) {
@@ -53,8 +56,8 @@ const BookPage = () => {
   const handleVote = async (postId, value) => {
     try {
       const { data } = await api.post(`/posts/${postId}/vote`, { value });
-      setPosts((prev) =>
-        prev.map((post) =>
+      setPosts((prev) => {
+        const updated = prev.map((post) =>
           post.id === postId
             ? {
                 ...post,
@@ -63,8 +66,9 @@ const BookPage = () => {
                 vote_score: data.vote_score,
               }
             : post
-        )
-      );
+        );
+        return updated.sort((a, b) => b.vote_score - a.vote_score);
+      });
     } catch (error) {
       toast.error("Unable to register your vote.");
     }
