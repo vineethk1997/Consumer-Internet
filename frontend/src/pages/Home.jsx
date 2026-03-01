@@ -108,7 +108,7 @@ const Home = () => {
             data-testid="home-empty-state"
             className="flex flex-col gap-3 border border-dashed border-stone-300 bg-white p-8 text-stone-600"
           >
-            <p>There are no discussions yet. Be the first to post.</p>
+            <p data-testid="home-empty-text">There are no discussions yet. Be the first to post.</p>
             <Button data-testid="home-empty-create-button" onClick={() => navigate("/books/new")}>
               Add a book
             </Button>
