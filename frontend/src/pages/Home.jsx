@@ -43,8 +43,8 @@ const Home = () => {
   const handleVote = async (postId, value) => {
     try {
       const { data } = await api.post(`/posts/${postId}/vote`, { value });
-      setPosts((prev) =>
-        prev.map((post) =>
+      setPosts((prev) => {
+        const updated = prev.map((post) =>
           post.id === postId
             ? {
                 ...post,
@@ -53,8 +53,9 @@ const Home = () => {
                 vote_score: data.vote_score,
               }
             : post
-        )
-      );
+        );
+        return updated.sort((a, b) => b.vote_score - a.vote_score);
+      });
     } catch (error) {
       toast.error("Unable to register your vote.");
     }
