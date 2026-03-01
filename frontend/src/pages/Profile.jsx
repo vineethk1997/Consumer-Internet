@@ -10,19 +10,23 @@ const Profile = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const refreshPosts = async () => {
+    setLoading(true);
+    try {
+      const { data } = await api.get("/users/me/posts");
+      setPosts(data);
+    } catch (error) {
+      toast.error("Unable to load your posts.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const loadPosts = async () => {
-      try {
-        const { data } = await api.get("/users/me/posts");
-        setPosts(data);
-      } catch (error) {
-        toast.error("Unable to load your posts.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadPosts();
-  }, []);
+    if (user?.id) {
+      refreshPosts();
+    }
+  }, [user?.id]);
 
   return (
     <section data-testid="profile-page" className="space-y-8">
