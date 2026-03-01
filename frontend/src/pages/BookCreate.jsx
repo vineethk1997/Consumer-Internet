@@ -95,7 +95,7 @@ const BookCreate = () => {
             className="h-11 w-full rounded-none border border-stone-300 bg-white px-3 py-2 font-ui text-sm uppercase tracking-wider text-stone-700"
           >
             {genres.map((genre) => (
-              <option key={genre} value={genre} data-testid={`create-book-genre-option-${genre.toLowerCase()}`}>
+              <option key={genre} value={genre}>
                 {genre}
               </option>
             ))}
